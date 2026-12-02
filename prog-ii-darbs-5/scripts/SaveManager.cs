@@ -16,6 +16,12 @@ public partial class SaveManager : Node
 
 	public int LoadScore()
 	{
+		if (!FileAccess.FileExists(ScorePath))
+		{
+			GD.Print("[SaveManager] Saglabāšanas fails vēl neeksistē — atgriežam 0.");
+			return 0;
+		}
+
 		using FileAccess file = FileAccess.Open(ScorePath, FileAccess.ModeFlags.Read);
 		if (file != null)
 		{

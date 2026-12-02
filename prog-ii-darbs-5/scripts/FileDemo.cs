@@ -26,5 +26,10 @@ public partial class FileDemo : Node
 		}
 
 		GD.Print("[FileDemo] Pilnais ceļš diskā: ", ProjectSettings.GlobalizePath("user://"));
+
+		SaveManager saveManager = new();
+		saveManager.SaveScore(150);
+		int score = saveManager.LoadScore();
+		GD.Print("[FileDemo] Pašreizējais rekords: ", score);
 	}
 }

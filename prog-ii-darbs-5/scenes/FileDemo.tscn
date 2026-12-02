@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b03aip7qm1kuk"]
+
+[ext_resource type="Script" uid="uid://ccce1w3yfvb2k" path="res://scripts/FileDemo.cs" id="1_e5xfc"]
+
+[node name="FileDemo" type="Node" unique_id=1450231712]
+script = ExtResource("1_e5xfc")
+
+[node name="Node" type="Node" parent="." unique_id=1090774283]

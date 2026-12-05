@@ -1,3 +1,4 @@
+using Godot.Collections;
 using Godot;
 
 public partial class FileDemo : Node
@@ -28,8 +29,16 @@ public partial class FileDemo : Node
 		GD.Print("[FileDemo] Pilnais ceļš diskā: ", ProjectSettings.GlobalizePath("user://"));
 
 		SaveManager saveManager = new();
+		saveManager.SaveJson("Anna", 5, 150);
+		Dictionary loaded = saveManager.LoadJson();
+		string name = loaded["player_name"].AsString();
+		int level = loaded["level"].AsInt32();
+		int score = loaded["score"].AsInt32();
+
+		GD.Print($"[FileDemo] Ielādēts — Spēlētājs: {name}, Līmenis: {level} (+1 = {level + 1}), Punkti: {score}");
+
 		saveManager.SaveScore(150);
-		int score = saveManager.LoadScore();
-		GD.Print("[FileDemo] Pašreizējais rekords: ", score);
+		int savedScore = saveManager.LoadScore();
+		GD.Print("[FileDemo] Pašreizējais rekords: ", savedScore);
 	}
 }
